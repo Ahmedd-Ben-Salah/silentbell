@@ -1,0 +1,10 @@
+{
+  "name": "silentbell-alexa",
+  "version": "1.0.0",
+  "main": "index.js",
+  "dependencies": {
+    "ask-sdk-core": "^2.7.0",
+    "ask-sdk-model": "^1.19.0",
+    "mqtt": "^3.0.0"
+  }
+}
