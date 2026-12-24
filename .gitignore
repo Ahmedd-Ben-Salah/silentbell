@@ -1,0 +1,12 @@
+build/
+managed_components/
+sdkconfig.old
+__pycache__/
+*.pyc
+.venv/
+ml/data/
+ml/runs/
+broker/passwd
+broker/credentials.txt
+broker/data/
+broker/*.log
