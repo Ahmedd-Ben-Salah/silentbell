@@ -1,0 +1,37 @@
+DET run 20 s
+DET a rms=132 f0=1477 ton=0.25 muted=0
+DET a rms=283 f0=759 ton=0.80 muted=0
+DET a rms=350 f0=761 ton=0.98 muted=0
+DET a rms=273 f0=762 ton=0.75 muted=0
+DET a rms=273 f0=760 ton=0.92 muted=0
+DET a rms=325 f0=760 ton=0.93 muted=0
+DET a rms=312 f0=760 ton=0.94 muted=0
+DET a rms=246 f0=760 ton=0.94 muted=0
+DET EVENT class=doorbell detail=759Hz t=3098 ms
+DET a rms=88 f0=1463 ton=0.09 muted=0
+DET a rms=293 f0=759 ton=0.73 muted=0
+DET a rms=320 f0=761 ton=0.98 muted=0
+DET a rms=259 f0=762 ton=0.76 muted=0
+DET a rms=265 f0=760 ton=0.93 muted=0
+DET a rms=305 f0=761 ton=0.93 muted=0
+DET a rms=319 f0=761 ton=0.94 muted=0
+DET a rms=263 f0=761 ton=0.94 muted=0
+DET a rms=206 f0=761 ton=0.92 muted=0
+DET a rms=160 f0=761 ton=0.88 muted=0
+DET a rms=128 f0=761 ton=0.83 muted=0
+DET a rms=104 f0=761 ton=0.79 muted=0
+DET a rms=76 f0=761 ton=0.74 muted=0
+DET a rms=65 f0=761 ton=0.52 muted=0
+DET a rms=56 f0=761 ton=0.48 muted=0
+DET EVENT class=doorbell detail=761Hz t=8209 ms
+DET a rms=104 f0=1471 ton=0.07 muted=0
+DET a rms=300 f0=759 ton=0.67 muted=0
+DET a rms=347 f0=761 ton=0.97 muted=0
+DET a rms=262 f0=762 ton=0.70 muted=0
+DET a rms=237 f0=760 ton=0.91 muted=0
+DET a rms=276 f0=761 ton=0.93 muted=0
+DET a rms=297 f0=761 ton=0.93 muted=0
+DET a rms=241 f0=761 ton=0.94 muted=0
+DET EVENT class=doorbell detail=759Hz t=14216 ms
+DET stat running=1 windows=102 fire=0 doorbell=3 baby=0 log_drops=0 worst=1647 us floor=32 mV
+DET run done

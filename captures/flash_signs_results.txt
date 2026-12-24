@@ -1,0 +1,15 @@
+SIGN file cam.jpg 6928
+SIGN file light_off.jpg 15576
+SIGN file light_on.jpg 13613
+SIGN file sos.jpg 13153
+SIGN file stop.jpg 14241
+SIGN files=5
+SIGN run sos.jpg gesture=fist command=sos score=0.88 box=115,106,181,181 img=240x320 decode_ms=21 infer_ms=1244 total_ms=1265
+SIGN run light_on.jpg gesture=like command=light_on score=0.88 box=117,158,143,197 img=240x320 decode_ms=21 infer_ms=1238 total_ms=1260
+SIGN run light_off.jpg gesture=peace command=light_off score=0.88 box=99,82,159,182 img=240x320 decode_ms=22 infer_ms=1241 total_ms=1264
+SIGN run stop.jpg gesture=palm command=stop_alarm score=0.88 box=66,76,170,201 img=240x320 decode_ms=21 infer_ms=1240 total_ms=1262
+SIGN run cam.jpg gesture=fist command=sos score=0.88 box=61,24,167,124 img=320x240 decode_ms=18 infer_ms=1238 total_ms=1256
+SIGN run error ESP_ERR_NOT_FOUND
+SIGN run cam_palm.jpg gesture=none command=none score=0.00 box=0,0,0,0 img=320x240 decode_ms=18 infer_ms=1236 total_ms=1255
+SIGN run light_on.jpg gesture=peace command=light_on score=0.88 box=99,82,159,182 img=240x320 decode_ms=22 infer_ms=1243 total_ms=1266
+SIGN run light_off.jpg gesture=like command=light_off score=0.88 box=117,158,143,197 img=240x320 decode_ms=21 infer_ms=1237 total_ms=1259

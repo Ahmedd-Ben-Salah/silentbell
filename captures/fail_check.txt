@@ -1,0 +1,3 @@
+DET run 40 s
+DET stat running=1 windows=1038 fire=0 doorbell=0 baby=0 log_drops=0 worst=1280 us floor=15 mV
+DET run done

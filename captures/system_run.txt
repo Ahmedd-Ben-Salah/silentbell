@@ -1,0 +1,18 @@
+DET run 45 s
+DET EVENT class=fire detail=3442Hz t=2302 ms
+I (3067) detector: history fire;3442Hz (11 ms)
+DET EVENT class=fire detail=3445Hz t=15082 ms
+I (15847) detector: history fire;3445Hz (11 ms)
+DET EVENT class=doorbell detail=761Hz t=31823 ms
+I (32587) detector: history doorbell;761Hz (11 ms)
+DET EVENT class=doorbell detail=761Hz t=36935 ms
+I (37707) detector: history doorbell;761Hz (19 ms)
+DET EVENT class=doorbell detail=761Hz t=42941 ms
+I (43807) detector: history doorbell;761Hz (110 ms)
+DET stat running=1 windows=352 fire=2 doorbell=3 baby=0 log_drops=0 worst=1644 us floor=27 mV
+DET run done
+boot+2s;fire;3442Hz
+boot+15s;fire;3445Hz
+boot+31s;doorbell;761Hz
+boot+36s;doorbell;761Hz
+boot+42s;doorbell;761Hz

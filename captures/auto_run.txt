@@ -1,0 +1,4 @@
+det stat
+DET stat running=1 windows=213 fire=1 doorbell=0 baby=0 log_drops=0 worst=1657 us floor=34 mV
+hw_test> 
+hw_test> 

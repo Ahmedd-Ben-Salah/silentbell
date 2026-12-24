@@ -1,0 +1,56 @@
+AUD live 15 s (117 windows) sensitivity=60 fs=8008.0
+AUD a t=0.00 rms=221 f0=760 ton=0.95 floor=35
+AUD a t=0.13 rms=214 f0=760 ton=0.94 floor=35
+AUD a t=0.26 rms=165 f0=760 ton=0.92 floor=35
+AUD a t=0.38 rms=130 f0=760 ton=0.90 floor=35
+AUD a t=0.51 rms=101 f0=760 ton=0.87 floor=35
+AUD a t=0.64 rms=80 f0=760 ton=0.80 floor=35
+AUD a t=3.07 rms=238 f0=759 ton=0.37 floor=35
+AUD a t=3.20 rms=372 f0=760 ton=0.94 floor=35
+AUD a t=3.32 rms=284 f0=760 ton=0.64 floor=35
+AUD a t=3.45 rms=159 f0=760 ton=0.83 floor=35
+AUD a t=3.58 rms=190 f0=760 ton=0.94 floor=35
+AUD a t=3.71 rms=213 f0=760 ton=0.95 floor=35
+AUD a t=3.84 rms=212 f0=760 ton=0.95 floor=35
+AUD a t=3.96 rms=210 f0=760 ton=0.95 floor=35
+AUD EVENT t=3.96 class=doorbell detail=760Hz
+AUD a t=4.09 rms=160 f0=760 ton=0.92 floor=35
+AUD a t=4.22 rms=129 f0=760 ton=0.90 floor=35
+AUD a t=4.35 rms=99 f0=760 ton=0.86 floor=35
+AUD a t=4.48 rms=78 f0=760 ton=0.78 floor=35
+AUD a t=6.52 rms=201 f0=760 ton=0.34 floor=35
+AUD a t=6.65 rms=344 f0=760 ton=0.93 floor=35
+AUD a t=6.78 rms=316 f0=760 ton=0.77 floor=35
+AUD a t=6.91 rms=171 f0=760 ton=0.79 floor=35
+AUD a t=7.03 rms=199 f0=760 ton=0.94 floor=35
+AUD a t=7.16 rms=226 f0=760 ton=0.94 floor=35
+AUD a t=7.29 rms=222 f0=760 ton=0.95 floor=35
+AUD a t=7.42 rms=216 f0=760 ton=0.94 floor=35
+AUD a t=7.54 rms=172 f0=760 ton=0.92 floor=35
+AUD a t=7.67 rms=134 f0=760 ton=0.90 floor=35
+AUD a t=7.80 rms=101 f0=760 ton=0.86 floor=35
+AUD a t=7.93 rms=82 f0=760 ton=0.83 floor=35
+AUD EVENT t=9.08 class=doorbell detail=760Hz
+AUD a t=10.36 rms=208 f0=760 ton=0.31 floor=35
+AUD a t=10.49 rms=343 f0=760 ton=0.93 floor=35
+AUD a t=10.61 rms=317 f0=760 ton=0.75 floor=35
+AUD a t=10.74 rms=171 f0=760 ton=0.80 floor=35
+AUD a t=10.87 rms=197 f0=760 ton=0.94 floor=35
+AUD a t=11.00 rms=221 f0=760 ton=0.94 floor=35
+AUD a t=11.12 rms=225 f0=760 ton=0.95 floor=35
+AUD a t=11.25 rms=216 f0=760 ton=0.94 floor=35
+AUD a t=11.38 rms=167 f0=760 ton=0.93 floor=35
+AUD a t=11.51 rms=135 f0=760 ton=0.89 floor=35
+AUD a t=11.64 rms=104 f0=760 ton=0.83 floor=35
+AUD a t=11.76 rms=85 f0=760 ton=0.80 floor=35
+AUD a t=13.81 rms=192 f0=761 ton=0.19 floor=35
+AUD a t=13.94 rms=327 f0=760 ton=0.90 floor=35
+AUD a t=14.07 rms=316 f0=760 ton=0.87 floor=35
+AUD a t=14.19 rms=168 f0=760 ton=0.73 floor=35
+AUD EVENT t=14.19 class=doorbell detail=760Hz
+AUD a t=14.32 rms=184 f0=760 ton=0.94 floor=35
+AUD a t=14.45 rms=208 f0=760 ton=0.94 floor=35
+AUD a t=14.58 rms=214 f0=760 ton=0.95 floor=35
+AUD a t=14.71 rms=213 f0=760 ton=0.94 floor=35
+AUD a t=14.83 rms=175 f0=760 ton=0.91 floor=35
+AUD live done fire=0 doorbell=3 baby=0 floor=35 mV

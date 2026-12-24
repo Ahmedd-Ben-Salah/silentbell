@@ -1,0 +1,51 @@
+AUD f seq=0 rms=210 f0=736 ton=0.98 bands=0.00,0.00,0.98,0.00,0.00,0.00,0.00,0.00 fft=1465 us muted=0
+AUD f seq=1 rms=233 f0=736 ton=0.30 bands=0.00,0.01,0.31,0.01,0.21,0.00,0.01,0.45 fft=1406 us muted=0
+AUD f seq=2 rms=176 f0=736 ton=0.86 bands=0.00,0.08,0.87,0.00,0.03,0.00,0.00,0.01 fft=1414 us muted=0
+AUD f seq=3 rms=175 f0=736 ton=0.91 bands=0.00,0.06,0.91,0.00,0.01,0.00,0.01,0.01 fft=1405 us muted=0
+AUD f seq=4 rms=166 f0=736 ton=0.89 bands=0.02,0.06,0.90,0.00,0.01,0.01,0.01,0.01 fft=1413 us muted=0
+AUD f seq=5 rms=176 f0=736 ton=0.76 bands=0.14,0.06,0.76,0.00,0.01,0.01,0.01,0.01 fft=1404 us muted=0
+AUD f seq=6 rms=158 f0=736 ton=0.81 bands=0.08,0.07,0.81,0.01,0.01,0.01,0.01,0.01 fft=1413 us muted=0
+AUD f seq=7 rms=141 f0=736 ton=0.88 bands=0.01,0.06,0.89,0.01,0.01,0.01,0.01,0.01 fft=1405 us muted=0
+AUD f seq=8 rms=131 f0=736 ton=0.87 bands=0.01,0.07,0.87,0.01,0.01,0.01,0.01,0.01 fft=1414 us muted=0
+AUD f seq=9 rms=117 f0=736 ton=0.85 bands=0.00,0.08,0.86,0.01,0.01,0.01,0.01,0.01 fft=1413 us muted=0
+AUD f seq=10 rms=107 f0=736 ton=0.85 bands=0.01,0.07,0.85,0.01,0.01,0.02,0.01,0.02 fft=1412 us muted=0
+AUD f seq=11 rms=104 f0=736 ton=0.83 bands=0.01,0.09,0.84,0.01,0.01,0.01,0.02,0.02 fft=1404 us muted=0
+AUD f seq=12 rms=97 f0=736 ton=0.81 bands=0.01,0.08,0.83,0.01,0.01,0.02,0.02,0.02 fft=1413 us muted=0
+AUD f seq=13 rms=88 f0=736 ton=0.79 bands=0.01,0.08,0.81,0.01,0.02,0.02,0.02,0.02 fft=1405 us muted=0
+AUD f seq=14 rms=84 f0=736 ton=0.78 bands=0.01,0.08,0.80,0.02,0.02,0.02,0.03,0.03 fft=1422 us muted=0
+AUD f seq=15 rms=74 f0=736 ton=0.74 bands=0.02,0.09,0.76,0.02,0.03,0.02,0.03,0.03 fft=1404 us muted=0
+AUD f seq=16 rms=68 f0=736 ton=0.75 bands=0.01,0.07,0.77,0.02,0.03,0.03,0.03,0.04 fft=1413 us muted=0
+AUD f seq=17 rms=58 f0=736 ton=0.65 bands=0.02,0.09,0.69,0.03,0.03,0.04,0.04,0.07 fft=1404 us muted=0
+AUD f seq=18 rms=51 f0=736 ton=0.52 bands=0.05,0.08,0.55,0.05,0.07,0.07,0.07,0.07 fft=1421 us muted=0
+AUD f seq=19 rms=44 f0=736 ton=0.41 bands=0.06,0.07,0.45,0.05,0.07,0.09,0.09,0.13 fft=1404 us muted=0
+AUD f seq=20 rms=39 f0=736 ton=0.22 bands=0.05,0.09,0.29,0.07,0.11,0.10,0.11,0.17 fft=1412 us muted=0
+AUD f seq=21 rms=35 f0=736 ton=0.05 bands=0.06,0.08,0.13,0.08,0.15,0.12,0.19,0.18 fft=1404 us muted=0
+AUD f seq=22 rms=35 f0=115 ton=0.04 bands=0.08,0.06,0.17,0.10,0.12,0.13,0.17,0.17 fft=1413 us muted=0
+AUD f seq=23 rms=34 f0=736 ton=0.04 bands=0.08,0.09,0.16,0.08,0.13,0.16,0.15,0.14 fft=1413 us muted=0
+AUD f seq=24 rms=34 f0=337 ton=0.04 bands=0.07,0.11,0.11,0.12,0.14,0.16,0.13,0.17 fft=1413 us muted=0
+AUD f seq=25 rms=37 f0=123 ton=0.03 bands=0.11,0.12,0.11,0.09,0.12,0.13,0.16,0.16 fft=1404 us muted=0
+AUD f seq=26 rms=34 f0=766 ton=0.05 bands=0.07,0.08,0.14,0.12,0.10,0.17,0.15,0.17 fft=1413 us muted=0
+AUD f seq=27 rms=35 f0=242 ton=0.03 bands=0.09,0.12,0.09,0.08,0.13,0.14,0.18,0.17 fft=1404 us muted=0
+AUD f seq=28 rms=33 f0=606 ton=0.05 bands=0.06,0.13,0.12,0.11,0.12,0.14,0.18,0.15 fft=1413 us muted=0
+AUD f seq=29 rms=34 f0=816 ton=0.03 bands=0.07,0.07,0.12,0.11,0.12,0.14,0.19,0.19 fft=1404 us muted=0
+AUD f seq=30 rms=33 f0=469 ton=0.06 bands=0.07,0.13,0.09,0.11,0.13,0.13,0.17,0.17 fft=1413 us muted=0
+AUD f seq=31 rms=210 f0=1527 ton=0.58 bands=0.01,0.01,0.01,0.02,0.76,0.02,0.16,0.02 fft=1404 us muted=0
+AUD f seq=32 rms=412 f0=1533 ton=0.97 bands=0.00,0.00,0.00,0.00,0.98,0.00,0.02,0.00 fft=1421 us muted=0
+AUD f seq=33 rms=400 f0=1533 ton=0.95 bands=0.00,0.00,0.01,0.02,0.96,0.01,0.01,0.00 fft=1406 us muted=0
+AUD f seq=34 rms=291 f0=1534 ton=0.95 bands=0.00,0.00,0.02,0.01,0.96,0.01,0.00,0.00 fft=1413 us muted=0
+AUD f seq=35 rms=244 f0=1534 ton=0.94 bands=0.00,0.00,0.03,0.01,0.95,0.00,0.00,0.00 fft=1405 us muted=0
+AUD f seq=36 rms=195 f0=1534 ton=0.91 bands=0.00,0.00,0.06,0.01,0.92,0.00,0.00,0.00 fft=1413 us muted=0
+AUD f seq=37 rms=169 f0=1534 ton=0.86 bands=0.00,0.01,0.11,0.01,0.87,0.00,0.00,0.00 fft=1406 us muted=0
+AUD f seq=38 rms=142 f0=1534 ton=0.75 bands=0.00,0.01,0.20,0.01,0.76,0.00,0.00,0.00 fft=1413 us muted=0
+AUD f seq=39 rms=133 f0=1534 ton=0.68 bands=0.00,0.02,0.26,0.01,0.69,0.00,0.01,0.01 fft=1405 us muted=0
+AUD f seq=40 rms=120 f0=1534 ton=0.51 bands=0.00,0.04,0.39,0.01,0.52,0.01,0.01,0.01 fft=1413 us muted=0
+AUD f seq=41 rms=105 f0=1534 ton=0.40 bands=0.01,0.05,0.47,0.02,0.42,0.01,0.01,0.02 fft=1413 us muted=0
+AUD f seq=42 rms=88 f0=848 ton=0.60 bands=0.02,0.06,0.61,0.03,0.22,0.02,0.02,0.02 fft=1413 us muted=0
+AUD f seq=43 rms=74 f0=848 ton=0.58 bands=0.02,0.08,0.60,0.03,0.17,0.03,0.03,0.04 fft=1405 us muted=0
+AUD f seq=44 rms=63 f0=848 ton=0.63 bands=0.01,0.08,0.66,0.03,0.09,0.03,0.05,0.05 fft=1413 us muted=0
+AUD f seq=45 rms=60 f0=849 ton=0.58 bands=0.02,0.11,0.61,0.03,0.10,0.04,0.04,0.06 fft=1404 us muted=0
+AUD f seq=46 rms=53 f0=847 ton=0.50 bands=0.02,0.12,0.54,0.05,0.06,0.07,0.06,0.08 fft=1413 us muted=0
+AUD win seq=47 dt=0 ms mean=1223 mV rms=55 mV min=1070 mV max=1400 mV muted=0
+AUD win seq=48 dt=127 ms mean=1222 mV rms=56 mV min=1081 mV max=1406 mV muted=0
+AUD win seq=49 dt=127 ms mean=1223 mV rms=58 mV min=1007 mV max=1437 mV muted=0
+AUD win seq=50 dt=127 ms mean=1226 mV rms=59 mV min=1035 mV max=1432 mV muted=0

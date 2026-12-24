@@ -1,0 +1,15 @@
+DET run 25 s
+DET a rms=186 f0=113 ton=0.29 muted=0
+DET a rms=188 f0=649 ton=0.32 muted=0
+DET a rms=215 f0=114 ton=0.75 muted=0
+DET a rms=229 f0=114 ton=0.75 muted=0
+DET a rms=210 f0=112 ton=0.80 muted=0
+DET a rms=210 f0=110 ton=0.62 muted=0
+DET a rms=217 f0=719 ton=0.34 muted=0
+DET a rms=239 f0=717 ton=0.85 muted=0
+DET a rms=208 f0=619 ton=0.44 muted=0
+DET a rms=260 f0=618 ton=0.89 muted=0
+DET a rms=197 f0=134 ton=0.14 muted=0
+DET a rms=207 f0=767 ton=0.13 muted=0
+DET stat running=1 windows=9686 fire=0 doorbell=4 baby=5 log_drops=0 worst=2416 us floor=86 mV
+DET run done

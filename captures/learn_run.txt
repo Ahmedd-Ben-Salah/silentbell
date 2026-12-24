@@ -1,0 +1,35 @@
+DET run 70 s
+DET EVENT class=doorbell detail=759Hz t=2841 ms
+I (3608) detector: history doorbell;759Hz (13 ms)
+DET BTN short: alert stopped
+DET EVENT class=doorbell detail=760Hz t=10254 ms
+I (11018) detector: history doorbell;760Hz (12 ms)
+DET BTN long: learning mode
+DET LEARN start 10 s
+DET LEARN win f0=761 rms=208 ton=0.85
+DET LEARN win f0=760 rms=317 ton=0.93
+DET LEARN win f0=760 rms=198 ton=0.78
+DET LEARN win f0=761 rms=221 ton=0.88
+DET LEARN win f0=761 rms=245 ton=0.90
+DET LEARN win f0=761 rms=204 ton=0.92
+DET LEARN win f0=761 rms=161 ton=0.89
+DET LEARN win f0=761 rms=125 ton=0.88
+DET LEARN win f0=761 rms=97 ton=0.84
+DET LEARN win f0=761 rms=79 ton=0.76
+DET LEARN win f0=760 rms=323 ton=0.92
+DET LEARN win f0=760 rms=198 ton=0.74
+DET LEARN win f0=761 rms=224 ton=0.88
+DET LEARN win f0=761 rms=247 ton=0.89
+DET LEARN win f0=761 rms=212 ton=0.91
+DET LEARN win f0=761 rms=169 ton=0.90
+DET LEARN win f0=761 rms=128 ton=0.86
+DET LEARN win f0=761 rms=100 ton=0.85
+DET LEARN win f0=761 rms=80 ton=0.77
+DET LEARN failed notes=1 rings=0
+DET EVENT class=doorbell detail=760Hz t=28656 ms
+I (29428) detector: history doorbell;760Hz (20 ms)
+DET EVENT class=doorbell detail=760Hz t=35940 ms
+I (36788) detector: history doorbell;760Hz (93 ms)
+DET stat running=1 windows=182 fire=0 doorbell=4 baby=0 log_drops=0 worst=1642 us floor=32 mV
+DET run done
+CFG {"device_id":"silentbell-01","wifi":{"ssid":"","pass":""},"mqtt":{"uri":"","user":"","pass":""},"alerts":{"fire":{"r":255,"g":0,"b":0,"vib":255},"doorbell":{"r":255,"g":70,"b":0,"vib":128},"baby":{"r":180,"g":0,"b":255,"vib":200},"call":{"r":0,"g":0,"b":255,"vib":0}},"sensitivity":60,"energy_mode":"normal","fingerprints":{"fire":null,"doorbell":null,"baby":null,"call":null}}
