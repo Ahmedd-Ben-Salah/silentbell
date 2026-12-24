@@ -1,0 +1,52 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "silent bell",
+      "intents": [
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NavigateHomeIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.FallbackIntent",
+          "samples": []
+        },
+        {
+          "name": "CallIntent",
+          "slots": [
+            {
+              "name": "name",
+              "type": "AMAZON.FirstName"
+            }
+          ],
+          "samples": [
+            "call {name}",
+            "to call {name}",
+            "ring {name}",
+            "to ring {name}",
+            "alert {name}",
+            "to alert {name}",
+            "tell {name} to come",
+            "get {name}",
+            "to get {name}",
+            "call",
+            "call the family"
+          ]
+        }
+      ],
+      "types": []
+    }
+  }
+}
