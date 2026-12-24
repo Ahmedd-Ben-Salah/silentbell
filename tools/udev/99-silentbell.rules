@@ -1,0 +1,1 @@
+ACTION=="add", SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="55d3", ATTRS{serial}=="5B3E096847", RUN+="/usr/bin/python3 -c 'import sys,time,serial; p=serial.Serial(); p.port=sys.argv[1]; p.dtr=False; p.rts=False; p.open(); p.rts=True; time.sleep(0.15); p.rts=False; p.close()' $devnode"
