@@ -1,0 +1,5 @@
+{
+  "idf.currentSetup": "${env:IDF_PATH}",
+  "idf.port": "/dev/ttyACM0",
+  "idf.flashType": "UART"
+}
