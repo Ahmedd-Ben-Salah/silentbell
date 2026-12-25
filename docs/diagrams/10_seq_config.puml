@@ -1,0 +1,24 @@
+@startuml
+!include style.iuml
+title Sequence - remote configuration update
+participant "Family app" as F
+participant "Broker" as B
+participant "ESP32-S3\n(net)" as N
+participant "storage\n(config)" as C
+participant "detector" as DT
+F -> B : PUBLISH silentbell/config {"sensitivity":70} (QoS 1)
+B -> N : deliver
+N -> C : config_merge_json()
+C -> C : validate keys, types and ranges
+alt valid
+  C -> C : write config.tmp, then rename to config.json (atomic)
+  C --> N : ESP_OK
+  N -> DT : apply sensitivity immediately
+  N -> B : PUBLISH silentbell/config/ack {"ok":true,"config":{...}}
+  N -> B : PUBLISH silentbell/state (retained, new values)
+else invalid
+  C --> N : error text
+  N -> B : PUBLISH silentbell/config/ack {"ok":false,"error":"..."}
+end
+B -> F : Config_saved panel
+@enduml

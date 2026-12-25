@@ -1,0 +1,15 @@
+@startuml
+!include style.iuml
+title Sequence - history request from the phone
+participant "Family app" as F
+participant "Broker" as B
+participant "ESP32-S3\n(net)" as N
+participant "storage\n(LittleFS)" as S
+F -> B : PUBLISH silentbell/history/get "20" (QoS 1)
+B -> N : deliver
+N -> S : history_read_last(20)
+S --> N : last 20 lines of history.csv
+N -> N : build JSON {"events":[{time,class,detail}...],"count"}
+N -> B : PUBLISH silentbell/history (QoS 1)
+B -> F : History_reply panel
+@enduml

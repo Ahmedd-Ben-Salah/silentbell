@@ -1,0 +1,24 @@
+@startuml
+!include style.iuml
+title Sequence - a sound is detected (doorbell)
+participant "MAX9814 +\nADC DMA" as A
+participant "detector\n(core 1)" as DT
+participant "alert" as AL
+participant "hist_log" as HL
+participant "net / MQTT" as N
+participant "Broker" as B
+participant "Family app" as F
+actor "Deaf user" as U
+A -> DT : 1024-sample window every 128 ms
+DT -> DT : FFT + features + doorbell rule
+DT -> AL : alert_trigger(DOORBELL)
+AL -> U : yellow light 5 s + 3 vibrations
+DT -> HL : queue "doorbell;760Hz"
+HL -> HL : append to history.csv (LittleFS)
+HL -> N : net_publish_event("doorbell", "760Hz")
+N -> B : PUBLISH silentbell/event QoS 1\n{"time","class":"doorbell","detail"}
+B --> N : PUBACK
+B -> F : event shown in the Events panel
+U -> AL : short button press (optional)
+AL -> AL : alert_stop()
+@enduml

@@ -1,0 +1,21 @@
+@startuml
+!include style.iuml
+title Sequence - connection, retained status and Last Will
+participant "ESP32-S3\n(net)" as D
+participant "Mosquitto\nbroker" as B
+participant "Family app" as F
+D -> B : CONNECT client=silentbell-01, clean session = false,\nkeep alive 30 s, Will = "offline" (retained) on silentbell/status
+B --> D : CONNACK (session present)
+D -> B : SUBSCRIBE history/get, config, call, sign (QoS 1)
+B --> D : queued QoS 1 messages sent while offline
+D -> B : PUBLISH silentbell/status "online" (retained)
+D -> B : PUBLISH silentbell/state {...} (retained)
+B -> F : status "online" -> LED green
+...
+D -> B : PINGREQ every keep alive period
+B --> D : PINGRESP
+...
+D -[#red]x B : board unplugged, no more packets
+note over B : no packet for 1.5 x keep alive (45 s)
+B -> F : Will: status "offline" (retained) -> LED grey
+@enduml
