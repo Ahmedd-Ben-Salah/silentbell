@@ -1,0 +1,19 @@
+@startuml
+!include style.iuml
+title Activity - history logger task (hist_log, low priority)
+start
+repeat
+  :wait for an event in the log queue\n(class, detail);
+  if (time synchronised by NTP?) then (yes)
+    :timestamp "YYYY-MM-DD hh:mm:ss"\n(Africa/Tunis);
+  else (no)
+    :timestamp "boot+Ns";
+  endif
+  if (history.csv > 64 KB?) then (yes)
+    :rotate: history.csv -> history.1.csv;
+    :new history.csv with header\n"time;class;detail";
+  endif
+  :append the line to history.csv (LittleFS);
+  :publish the event on silentbell/event\n(QoS 1, if MQTT is connected);
+repeat while (forever)
+@enduml

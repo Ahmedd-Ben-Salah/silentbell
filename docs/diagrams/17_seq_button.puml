@@ -1,0 +1,33 @@
+@startuml
+!include style.iuml
+title Sequence - button: stop an alert, take a gesture photo
+actor "Deaf user" as U
+participant "button task" as B
+participant "alert task" as A
+participant "gesture task" as G
+participant "camera" as C
+participant "LittleFS" as F
+participant "MQTT broker" as M
+participant "Family phone" as P
+== Short press during an alert ==
+U -> B : press and release (< 1.5 s)
+B -> A : alert_stop()
+A -> U : lamp and motor off
+== Long press: command by gesture ==
+U -> B : hold 1.5 s
+B -> A : alert_stop()
+B -> G : gesture_request("@camera")
+G -> U : 3 white blinks (countdown)
+U -> U : shows the gesture (fist)
+G -> C : init, 3 warm-up frames, capture QVGA JPEG
+C --> G : frame
+G -> F : write /data/signs/cam.jpg
+G -> C : deinit (memory freed)
+G -> U : dim white (analysis)
+G -> F : read cam.jpg
+G -> G : JPEG decode + YOLO11n (about 1.26 s)
+G -> A : SOS alert: red blinking 15 s + 10 vibrations
+G -> F : history "sos;gesture" and "sign;cam.jpg fist 0.88"
+G -> M : silentbell/event {sos} and silentbell/sign/result
+M -> P : SOS notification and result
+@enduml

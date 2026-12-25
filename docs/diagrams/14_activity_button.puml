@@ -1,0 +1,25 @@
+@startuml
+!include style.iuml
+title Activity - button task (GPIO 21, core 1)
+start
+:GPIO 21 input, internal pull-up\n(released = 1, pressed = 0);
+repeat
+  :wait 10 ms, read the level;
+  if (same level for 3 reads (30 ms)\nand different from the stable state?) then (yes)
+    :new stable state (debounce done);
+    if (pressed?) then (yes)
+      :remember press time;
+    elseif (released and no long press sent?) then (yes)
+      :short press: alert_stop()\nlamp and motor off;
+    endif
+  endif
+  if (held for 1.5 s and long press not sent?) then (yes)
+    :long press: stop current alert;
+    :gesture_request("@camera");
+    note right
+      gesture task: 3 white blinks,
+      photo cam.jpg, YOLO11n, command
+    end note
+  endif
+repeat while (forever)
+@enduml

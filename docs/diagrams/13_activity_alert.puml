@@ -1,0 +1,29 @@
+@startuml
+!include style.iuml
+title Activity - alert task (lamp and vibration, core 1)
+start
+repeat
+  :wait for a command in the alert queue;
+  if (command?) then (manual colour)
+    :lamp at the requested colour\n(gesture light on, gesture feedback);
+  elseif (stop) then
+    :lamp and motor off;
+  else (sound class)
+    :read colour and vibration from config.json;
+    :read the pattern of the class\n(duration, blink period, vibration count);
+    repeat
+      :compute lamp state and vibration state\nfor this 20 ms step;
+      if (vibration starts?) then (yes)
+        :mute the microphone\nduring the pulse + 200 ms;
+      endif
+      :LEDC PWM: R, G, B and motor duty;
+      if (new command received?) then (yes)
+        if (stop, same class, or higher priority?\n(fire > baby = sos > doorbell > call)) then (yes)
+          :restart with the new command;
+        endif
+      endif
+    repeat while (pattern duration not reached?) is (yes)
+    :lamp and motor off;
+  endif
+repeat while (forever)
+@enduml

@@ -1,0 +1,39 @@
+@startuml
+!include style.iuml
+title Activity - network task (Wi-Fi, NTP, MQTT, core 0)
+start
+:read Wi-Fi and broker settings from config.json;
+:Wi-Fi station start, modem sleep;
+repeat
+  :connect to the access point;
+repeat while (IP address obtained?) is (no)
+:start SNTP (pool.ntp.org), timezone Africa/Tunis;
+:MQTT client: Last Will "offline" (retained, QoS 1),\npersistent session, keep alive 30 s;
+:connected: subscribe to history/get, config, call, sign;
+:publish "online" (retained) and the state (retained);
+repeat
+  :wait for an MQTT message;
+  if (topic?) then (history/get)
+    :read the last N lines of history.csv;
+    :publish on silentbell/history;
+  elseif (config) then
+    :validate each field of the JSON;
+    if (valid?) then (yes)
+      :save config.json (temporary file + rename),\napply without restart;
+      :publish ok on config/ack;
+    else (no)
+      :publish the error on config/ack;
+    endif
+  elseif (call) then
+    :blue lamp 10 s, history "call;name",\npublish the event;
+  else (sign)
+    :queue the file name for the gesture task;
+  endif
+repeat while (forever)
+note right
+  if the Wi-Fi or the broker is lost,
+  the driver reconnects on its own and
+  the broker delivers the queued commands
+  (persistent session)
+end note
+@enduml
