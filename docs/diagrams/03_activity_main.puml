@@ -1,0 +1,26 @@
+@startuml
+!include style.iuml
+title Activity - start-up (app_main)
+start
+:power_boot()\nrelease GPIO holds, read wake-up cause;
+:hw_outputs_off()\nLED and motor off;
+if (LittleFS mounted?) then (yes)
+  if (woke from deep sleep?) then (no)
+    :history_append("boot", reset reason);
+  endif
+else (no)
+  :log "storage unavailable";
+endif
+:config_get()\nconfig.json (defaults on first boot);
+:start serial diagnostic console;
+if (energy_mode == night?) then (yes)
+  :night_run()\n(see night mode diagram);
+  stop
+else (normal)
+  :power_normal_mode()\nDFS 160/80 MHz, tickless idle;
+  :gesture_start()\ngesture task on core 0;
+  :net_start()\nWi-Fi STA + modem sleep, SNTP, MQTT;
+  :detector_start()\naudio_in + detector on core 1,\nbutton, alert, history logger;
+  stop
+endif
+@enduml
