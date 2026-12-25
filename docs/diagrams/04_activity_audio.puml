@@ -1,0 +1,36 @@
+@startuml
+!include style.iuml
+title Activity - acquisition and classification task (core 1)
+start
+:ADC continuous driver (DMA)\nfs = 8 kHz, 12 bit, attenuation 12 dB;
+repeat
+  :wait for a 1024-sample window (128 ms);
+  if (motor running or < 200 ms after it?) then (yes)
+    :window marked muted\n(ignore self-generated noise);
+  else (no)
+    :remove DC bias, Hann window;
+    :1024-point FFT (ESP-DSP), 7.8 Hz per bin;
+    :features: RMS, dominant frequency f0,\ntonality, energy in 8 bands;
+    :update noise floor, check sensitivity;
+    :append features to the 32-window history (4 s);
+    if (fire rule?\n8 windows in 2.5-4 kHz, stable pitch) then (yes)
+      :event FIRE;
+    elseif (doorbell rule?\nattack, 6 windows same note, decay) then (yes)
+      :event DOORBELL;
+    elseif (baby rule?\n8 windows 580-1600 Hz, gliding pitch) then (yes)
+      :event BABY;
+    else (none)
+      :unknown sound ignored;
+    endif
+  endif
+  if (new event and class not in 5 s cooldown?) then (yes)
+    fork
+      :alert_trigger(class)\nlight + vibration pattern;
+    fork again
+      :send to the log queue\n(never blocks the audio task);
+      :hist_log task (core 0):\nappend line to history.csv,\nthen publish silentbell/event QoS 1;
+    end fork
+  endif
+repeat while (detector running?) is (yes)
+stop
+@enduml

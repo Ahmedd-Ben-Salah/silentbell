@@ -1,0 +1,37 @@
+@startuml
+!include style.iuml
+title Activity - gesture command task (YOLO11n, core 0)
+start
+repeat
+  :wait for a file name in the sign queue\n(from MQTT silentbell/sign or console);
+  :dim white light: "processing";
+  :keep Wi-Fi radio awake, CPU 160 MHz lock;
+  if (model loaded?) then (no)
+    :load gesture.espdl from the "model"\nFlash partition into PSRAM (about 1 MB);
+  endif
+  if (file /data/signs/<name> exists?) then (no)
+    :publish {"error":"file not found"};
+  else (yes)
+    :read JPEG from LittleFS;
+    :decode JPEG to RGB888 (21 ms);
+    :letterbox to 320x320, normalise;
+    :YOLO11n int8 inference (about 1.25 s);
+    :post-processing: decode boxes,\nscore >= 0.40, NMS 0.70;
+    :release locks, back to modem sleep;
+    switch (best gesture)
+    case (palm)
+      :STOP alarm (alert_stop);
+    case (fist)
+      :SOS: red light blinking 15 s + 10 vibrations,\nhistory + event "sos" to the family;
+    case (V sign)
+      :LIGHT ON (white);
+    case (thumbs up)
+      :LIGHT OFF;
+    case (none)
+      :no command;
+    endswitch
+    :history_append("sign", file + class + score);
+    :publish result JSON on silentbell/sign/result;
+  endif
+repeat while (forever)
+@enduml
