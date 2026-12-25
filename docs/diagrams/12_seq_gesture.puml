@@ -1,0 +1,24 @@
+@startuml
+!include style.iuml
+title Sequence - gesture command from an image stored in Flash
+participant "Family app\n(Sign buttons)" as F
+participant "Broker" as B
+participant "net\n(MQTT task)" as N
+participant "gesture task\n(core 0)" as G
+participant "LittleFS\n/data/signs" as S
+participant "alert" as AL
+F -> B : PUBLISH silentbell/sign "sos.jpg" (QoS 1)
+B -> N : deliver
+N -> N : sanitise file name
+N -> G : gesture_request("sos.jpg") via queue
+G -> AL : dim white light (processing)
+G -> S : read sos.jpg (13 KB JPEG)
+S --> G : JPEG bytes
+G -> G : decode, letterbox 320x320,\nYOLO11n inference (1.25 s), NMS
+G -> AL : fist -> SOS: red light
+G -> N : net_publish_event("sos","gesture")
+N -> B : PUBLISH silentbell/event {"class":"sos"}
+G -> N : result JSON
+N -> B : PUBLISH silentbell/sign/result\n{"file","gesture":"fist","command":"sos","score":0.88,"infer_ms":1240}
+B -> F : Sign_result and Events panels
+@enduml

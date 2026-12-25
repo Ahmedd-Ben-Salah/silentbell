@@ -1,0 +1,22 @@
+@startuml
+!include style.iuml
+title Sequence - "Alexa, ask silent bell to call Sami"
+actor "Hearing family member" as V
+participant "Echo / Alexa\nvoice service" as AX
+participant "Skill Lambda\n(Alexa-hosted)" as L
+participant "broker.emqx.io" as P
+participant "Mosquitto\n(bridge)" as B
+participant "ESP32-S3" as D
+actor "Deaf user" as U
+V -> AX : "Alexa, ask silent bell to call Sami"
+AX -> L : CallIntent {name: "Sami"}
+L -> P : PUBLISH <private prefix>/call "Sami" (QoS 1)
+P --> L : PUBACK
+L --> AX : "Calling Sami. The lamp is blinking blue."
+AX --> V : spoken answer
+P -> B : bridge forwards to silentbell/call
+B -> D : deliver silentbell/call "Sami"
+D -> U : lamp blinks blue for 10 s
+D -> D : history "call;Sami"
+D -> B : PUBLISH silentbell/event {"class":"call"}
+@enduml
