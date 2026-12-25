@@ -1,0 +1,28 @@
+@startuml
+!include style.iuml
+title Activity - night / away mode (deep sleep)
+start
+:energy_mode = night (set from the phone);
+repeat
+  :configure wake-up sources\next0: blue sensor GPIO 19, low level\next1: button GPIO 21;
+  :hold LED / motor pins low, Wi-Fi off;
+  :esp_deep_sleep_start()\n(RTC domain only, about 8 uA on the chip);
+  :wake-up -> reboot -> power_boot();
+  if (wake-up cause?) then (blue sensor: loud sound)
+    :start detector, listen with the MAX9814;
+    if (sound classified?) then (yes)
+      :alert: light + vibration;
+      :history.csv line;
+      :Wi-Fi + MQTT: publish event, wait for ack;
+    else (no)
+      :unknown sound, nothing to do;
+    endif
+  else (button)
+    :Wi-Fi + MQTT for 30 s\n(family can turn night mode off);
+  endif
+  :stop detector, outputs off;
+repeat while (energy_mode still night?) is (yes)
+-> no;
+:stay awake in normal mode;
+stop
+@enduml
