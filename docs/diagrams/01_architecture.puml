@@ -1,0 +1,52 @@
+@startuml
+!include style.iuml
+title SilentBell - overall architecture
+left to right direction
+package "Sensors" {
+  [MAX9814 microphone\nGPIO 1 (ADC1 CH0)] as MIC
+  [Blue sound sensor LM393\nGPIO 19 (RTC, ext0 wake-up)] as BLUE
+  [Push button\nGPIO 21 (ext1 wake-up)] as BTN
+}
+package "Actuators" {
+  [RGB LED (lid lamp)\nGPIO 38 / 47 / 2, LEDC PWM] as LED
+  [Vibration motor\n2N2222A, GPIO 45, LEDC PWM] as MOT
+}
+node "ESP32-S3-WROOM-1 N16R8\n(2 cores 240 MHz, 8 MB PSRAM, 16 MB Flash)" as ESP {
+  package "Firmware components (ESP-IDF v5.5)" {
+    [audio\nADC DMA 8 kHz + FFT + rules] as AUD
+    [detector\ndetection task, button, history logger] as DET
+    [alert\nlight + vibration patterns] as ALR
+    [gesture\nYOLO11n int8 (ESP-DL)] as GES
+    [net\nWi-Fi, SNTP, MQTT] as NET
+    [power\nDFS, modem sleep, deep sleep] as PWR
+    [storage\nLittleFS config.json, history.csv] as STO
+  }
+  database "Flash 16 MB\nfactory app 4 MB\nmodel 4 MB\nLittleFS 8 MB" as FLASH
+}
+node "PC (home gateway)" {
+  [Mosquitto broker\n:1883, users device/family] as BRK
+}
+cloud "Internet" {
+  [broker.emqx.io\npublic MQTT] as PUB
+  [Alexa skill "Silent Bell"\nAlexa-hosted Lambda (Node.js)] as SKILL
+}
+actor "Family\n(IoT MQTT Panel app)" as FAM
+actor "Hearing family member\n(Echo / Alexa)" as VOICE
+MIC --> AUD
+BLUE --> PWR
+BTN --> DET
+AUD --> DET
+DET --> ALR
+GES --> ALR
+ALR --> LED
+ALR --> MOT
+DET --> STO
+GES --> STO
+STO --> FLASH
+GES --> FLASH
+NET <--> BRK : Wi-Fi 2.4 GHz\nMQTT QoS 1
+BRK <--> PUB : bridge\nsilentbell/call
+FAM <--> BRK : MQTT
+VOICE --> SKILL : "ask silent bell to call Sami"
+SKILL --> PUB : publish call
+@enduml
